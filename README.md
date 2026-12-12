@@ -1,5 +1,5 @@
-# UK area classifier application
-
+# UK area classifier demo
+<video controls src="20261212-1331-00.5145922.mp4" title="Application demo"></video>
 This project was built based on official data collected from the UK DFT's 5 years collision history from 2021 to 2025 to explore what are the most factors that could lead to classify an area in United Kingdom in order to estimate the investments needed for a specific area type to be put for enhancing the infrastructure. 
 
 ## 1. Data collection and cleaning process
