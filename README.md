@@ -1,5 +1,5 @@
 # UK area classifier demo
-<video controls src="20261212-1331-00.5145922.mp4" title="Application demo"></video>
+<video controls src="assets/20261212-1331-00.5145922.mp4" title="Application demo"></video>
 This project was built based on official data collected from the UK DFT's 5 years collision history from 2021 to 2025 to explore what are the most factors that could lead to classify an area in United Kingdom in order to estimate the investments needed for a specific area type to be put for enhancing the infrastructure. 
 
 ## 1. Data collection and cleaning process
@@ -7,6 +7,8 @@ This project was built based on official data collected from the UK DFT's 5 year
 The data which the moodel was trained on was the 2021-2025 collision data found on UK official portal in which we downloaded the collisions dataset because it contains useful informations and also, our target: **urban_rural_area**. 
 
 The data exploration showed that we have a class imbalance of the target as well as a near complete dataset with a very low percentage of nulls for the target and also, during the data cleaning process, we have dropped some columns with large percentage of nulls and we opted for an imputation for the others using the most frequent as strategy.
+
+As per the data, I have been using the open source data which comes from the UK office for national statistics, UK DFT official datasets and finally, using some custom tools which i'll be sharing soon. 
 
 ## 2. Training model and selection 
 
@@ -33,7 +35,7 @@ Below is a comparatif table of the models and also a plot showing the best model
 Fig1. Table comparaison between the models used
 
 
-![ROC-AUC scores](image.png)
+![ROC-AUC scores](assets/image.png)
 
 Fig2. ROC-AUC scores for different models. 
 
@@ -44,12 +46,12 @@ We can see that the best model in performance is the **CatBoost** model for our 
 
 | Library | Purpose |
 |---------|---------|
-| ![streamlit](image-1.png) | Used to built the interface | 
-| ![catboost](image-2.png) | Used to load the model and train it |
-| ![XGBOOST](image-3.png) | Used to train XGBOOST |
-| ![scikit-learn](image-4.png) | Used to train a large set of classifiers |
-| ![lightGBM](image-5.png) | Used to train the lightGBM model |
-| ![sdm](logo_light.svg)<br> **Structured data models** | Used to train the KumoTabular foundation model |
+| ![streamlit](assets/image-1.png) | Used to built the interface | 
+| ![catboost](assets/image-2.png) | Used to load the model and train it |
+| ![XGBOOST](assets/image-3.png) | Used to train XGBOOST |
+| ![scikit-learn](assets/image-4.png) | Used to train a large set of classifiers |
+| ![lightGBM](assets/image-5.png) | Used to train the lightGBM model |
+| ![sdm](assets/logo_light.svg)<br> **Structured data models** | Used to train the KumoTabular foundation model |
 
 ## 4. Further features to work on
 
@@ -64,6 +66,36 @@ I would like to thank  everyone who supported me, helped me or even encouraged m
 
 
 **NOTE:** For the AI usage, it was used mostly for enhancing further the UI of the demo and for the streamlit functionalities exploration. 
+
+# UPDATES:
+- Now added the powerBI dashboard using the streamlit library plots and **plotty**
+- Restructuring the project to use the following tree:
+```text
+├── app
+│   ├── pages
+│   │   ├── dashboard.py
+│   │   ├── prediction.py
+│   ├── utils
+│   │   ├── format_number.py
+│   ├── categories.py
+│   ├── constants.py
+│   ├── lookups.py
+│   ├── main.py
+├── experiments_ml
+│   ├── data_clean_local_DW.ipynb
+│   ├── experiments.ipynb
+├── models
+│   ├── model_urban_rural
+├── utils
+│   ├── __init__.py
+│   ├── bounderies_police.py
+├── .gitignore
+├── .python-version
+├── pyproject.toml
+├── README.md
+├── uv.lock
+```
+
 
 ## REFERENCES
 
