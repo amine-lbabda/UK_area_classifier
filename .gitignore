@@ -11,3 +11,4 @@ wheels/
 
 catboost_info
 data
+.streamlit
