@@ -27,6 +27,7 @@ tile_url = (
     + urlencode({"key": CARTO_API_KEY})
 )
 
+
 @st.cache_data
 def load_data():
     return pd.read_csv(PATH_DATA)
@@ -53,9 +54,7 @@ def load_lad_names():
 def prepare_dashboard_data(data, lad_lookup):
     dashboard_data = data.copy()
     dashboard_data["Authority"] = (
-        dashboard_data["local_authority_ons_district"]
-        .astype("string")
-        .map(lad_lookup)
+        dashboard_data["local_authority_ons_district"].astype("string").map(lad_lookup)
     )
     dashboard_data["Authority"] = dashboard_data["Authority"].fillna(
         dashboard_data["local_authority_ons_district"].astype("string")
@@ -222,17 +221,14 @@ if not ward_hover_frame.empty:
         .rename("Collisions")
         .reset_index()
     )
-    for authority, authority_wards in ward_hover_counts.groupby(
-        "ward_authority_name"
-    ):
+    for authority, authority_wards in ward_hover_counts.groupby("ward_authority_name"):
         top_ward_by_authority[str(authority).strip()] = str(
-            authority_wards.sort_values("Collisions", ascending=False)
-            .iloc[0]["ward_name"]
+            authority_wards.sort_values("Collisions", ascending=False).iloc[0][
+                "ward_name"
+            ]
         )
 
-hover_boundaries = lad_boundaries[
-    ["LAD24CD", "LAD24NM", "geometry"]
-].copy()
+hover_boundaries = lad_boundaries[["LAD24CD", "LAD24NM", "geometry"]].copy()
 hover_boundaries["Authority"] = hover_boundaries["LAD24NM"].astype(str).str.strip()
 hover_boundaries["Top ward"] = hover_boundaries["Authority"].map(
     lambda authority: top_ward_by_authority.get(authority, "—")
@@ -390,12 +386,8 @@ dashboard_view = st.segmented_control(
 )
 
 if dashboard_view == "Overview":
-    urban_count = int(
-        filtered_data["Area"].eq("Urban").sum()
-    )
-    rural_count = int(
-        filtered_data["Area"].eq("Rural").sum()
-    )
+    urban_count = int(filtered_data["Area"].eq("Urban").sum())
+    rural_count = int(filtered_data["Area"].eq("Rural").sum())
     urban_share = urban_count / len(filtered_data) * 100 if len(filtered_data) else 0
     rural_share = rural_count / len(filtered_data) * 100 if len(filtered_data) else 0
 
@@ -415,11 +407,7 @@ if dashboard_view == "Overview":
     )
     rural_severe_gap = rural_severe_rate - urban_severe_rate
 
-    top_authority = (
-        top_authorites.iloc[0]
-        if not top_authorites.empty
-        else None
-    )
+    top_authority = top_authorites.iloc[0] if not top_authorites.empty else None
     authority_share = (
         top_authority["Collisions"] / top_authorites["Collisions"].sum() * 100
         if top_authority is not None and top_authorites["Collisions"].sum()
@@ -480,22 +468,20 @@ if dashboard_view == "Overview":
     )
 
     overview_left, overview_right = st.columns(2, gap="large")
-    with overview_left:
-        with st.container(border=True):
-            st.markdown("**Collision location density**")
-            st.caption("Heatmap showing collision location density")
-            st_folium(
-                collision_map,
-                height=420,
-                use_container_width=True,
-                returned_objects=[],
-                key=f"overview_map_{selected_authority}_{selected_area}",
-            )
-    with overview_right:
-        with st.container(border=True):
-            st.markdown("**Collisions by area type**")
-            st.caption("Urban and rural collision counts")
-            st.plotly_chart(fig, width="stretch")
+    with overview_left and st.container(border=True):
+        st.markdown("**Collision location density**")
+        st.caption("Heatmap showing collision location density")
+        st_folium(
+            collision_map,
+            height=420,
+            use_container_width=True,
+            returned_objects=[],
+            key=f"overview_map_{selected_authority}_{selected_area}",
+        )
+    with overview_right and st.container(border=True):
+        st.markdown("**Collisions by area type**")
+        st.caption("Urban and rural collision counts")
+        st.plotly_chart(fig, width="stretch")
 
 elif dashboard_view == "Location":
     with st.container(border=True):
@@ -511,26 +497,22 @@ elif dashboard_view == "Location":
 
 elif dashboard_view == "Authorities & wards":
     authority_column, ward_column = st.columns(2, gap="large")
-    with authority_column:
-        with st.container(border=True):
-            st.markdown("**Top 10 authorities by collisions**")
-            st.caption("Ranked by total collision count")
-            st.plotly_chart(authority_fig, width="stretch")
-    with ward_column:
-        with st.container(border=True):
-            st.markdown("**Top 10 wards by collisions**")
-            st.caption("Ranked by total collision count")
-            st.plotly_chart(fig_wards, width="stretch")
+    with authority_column and st.container(border=True):
+        st.markdown("**Top 10 authorities by collisions**")
+        st.caption("Ranked by total collision count")
+        st.plotly_chart(authority_fig, width="stretch")
+    with ward_column and st.container(border=True):
+        st.markdown("**Top 10 wards by collisions**")
+        st.caption("Ranked by total collision count")
+        st.plotly_chart(fig_wards, width="stretch")
 
 else:
     fatal_column, severity_column = st.columns(2, gap="large")
-    with fatal_column:
-        with st.container(border=True):
-            st.markdown("**Fatal collisions by year**")
-            st.caption("Annual fatal totals split by area type")
-            st.plotly_chart(fig_fatal, width="stretch")
-    with severity_column:
-        with st.container(border=True):
-            st.markdown("**Collisions by area type and severity**")
-            st.caption("Urban and rural counts split by severity")
-            st.plotly_chart(fig_severity, width="stretch")
+    with fatal_column and st.container(border=True):
+        st.markdown("**Fatal collisions by year**")
+        st.caption("Annual fatal totals split by area type")
+        st.plotly_chart(fig_fatal, width="stretch")
+    with severity_column and st.container(border=True):
+        st.markdown("**Collisions by area type and severity**")
+        st.caption("Urban and rural counts split by severity")
+        st.plotly_chart(fig_severity, width="stretch")

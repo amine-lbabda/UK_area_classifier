@@ -2,7 +2,6 @@ import streamlit as st
 
 st.set_page_config(layout="wide")
 
-st.title("Welcome to UK area portal !")
 
 overview = st.Page(
     "pages/prediction.py", title="Prediction", icon=":material/analytics:"
